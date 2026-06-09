@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zentrix Motors</title>
+    <link rel="icon" href="/Auto Service Booking/images/logo1pabcg.png" type="image/icon" />
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+  <body>
+
+    <div class="navbar">
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="navbar-left">
+        <img src="/Auto Service Booking/images/logo1pabcg.png" alt="logo" class="logo" />
+      </div>
+      <div class="navbar-center">
+        <a href="home.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html" class="nav-active">Contact</a>
+      </div>
+      <div class="navbar-right">
+        <a href="bookingservices.html" class="book-btn">Book Now</a>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="bookingservices.html">Book Now</a>
+    </div>
+
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Get in Touch</p>
+        <h1>Contact <span>Us</span></h1>
+        <p class="hero-sub">Whether you have a question, a special request, or simply wish to speak with our team — we are here.</p>
+        <div class="hero-line"></div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+
+      <div class="contact-form-wrap">
+        <p class="form-eyebrow">Send a Message</p>
+
+        <form id="contactForm" class="contact-form">
+
+          <div class="row two">
+            <div class="field">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="John" required />
+            </div>
+            <div class="field">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Doe" required />
+            </div>
+          </div>
+
+          <div class="row two">
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="opt">optional</span></label>
+              <input type="tel" id="phone" placeholder="+355 69 000 0000" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="subject">Subject</label>
+              <div class="sel-wrap">
+                <select id="subject" required>
+                  <option value="" disabled selected>Select a topic…</option>
+                  <option>General Inquiry</option>
+                  <option>Vehicle Purchase</option>
+                  <option>Service & Maintenance</option>
+                  <option>Test Drive Request</option>
+                  <option>Partnership</option>
+                  <option>Other</option>
+                </select>
+                <span class="sel-arrow">›</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="Write your message here…" required></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Send Message <span class="arrow">→</span>
+          </button>
+
+        </form>
+
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon">✓</div>
+          <h3>Message Sent</h3>
+          <p>Thank you for reaching out. A member of our team will respond within 24 hours.</p>
+          <a href="home.html" class="back-link">Return to Home</a>
+        </div>
+
+      </div>
+
+      <aside class="contact-aside">
+
+        <div class="info-card">
+          <div class="info-icon-wrap">
+            <span class="info-icon">◎</span>
+          </div>
+          <div>
+            <h4>Visit Us</h4>
+            <p>Rruga e Kavajës, Nr. 12<br />Tiranë, Albania</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon-wrap">
+            <span class="info-icon">◎</span>
+          </div>
+          <div>
+            <h4>Call Us</h4>
+            <p>+355 69 000 0000<br />+355 69 111 1111</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon-wrap">
+            <span class="info-icon">◎</span>
+          </div>
+          <div>
+            <h4>Email Us</h4>
+            <p>info@zentrixmotors.com<br />service@zentrixmotors.com</p>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <p class="hours-label">Working Hours</p>
+          <div class="hours-row">
+            <span>Monday – Friday</span>
+            <span>08:00 – 18:00</span>
+          </div>
+          <div class="hours-row">
+            <span>Saturday</span>
+            <span>09:00 – 15:00</span>
+          </div>
+          <div class="hours-row muted">
+            <span>Sunday</span>
+            <span>Closed</span>
+          </div>
+        </div>
+
+        <div class="social-card">
+          <p class="social-label">Follow Us</p>
+          <div class="social-links">
+            <a href="#" class="social-btn">Instagram</a>
+            <a href="#" class="social-btn">Facebook</a>
+            <a href="#" class="social-btn">LinkedIn</a>
+          </div>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <div class="map-strip">
+      <div class="map-inner">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.338!2d19.8187!3d41.3275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE5JzM5LjAiTiAxOcKwNDknMDcuMiJF!5e0!3m2!1sen!2s!4v1234567890"
+          width="100%"
+          height="100%"
+          style="border:0; filter: grayscale(100%) invert(90%) contrast(0.85);"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe>
+        <div class="map-overlay">
+          <div class="map-label">
+            <span class="map-dot"></span>
+            Zentrix Motors — Tiranë
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+
+      document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        this.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'flex';
+      });
+    </script>
+
+  </body>
+</html>

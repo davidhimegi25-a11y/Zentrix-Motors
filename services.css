@@ -1,0 +1,368 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap");
+
+:root {
+  --primary-color: #090f15;
+  --second-color: #d3d1ce;
+  --third-color: #31313197;
+  --fourth-color: rgb(180, 0, 0);
+  --red: #cc0000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+  font-family: "Montserrat", sans-serif;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background-color: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(8px);
+  font-size: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+}
+
+.navbar-center {
+  display: flex;
+  gap: 40px;
+}
+
+.navbar-center a {
+  color: var(--second-color);
+  text-decoration: none;
+  letter-spacing: 1px;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+
+.navbar-center a:hover {
+  color: var(--red);
+}
+
+.navbar-right .book-btn {
+  text-decoration: none;
+  padding: 10px 24px;
+  background: var(--red);
+  color: white;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.navbar-right .book-btn:hover {
+  background: #ff1a1a;
+  transform: translateY(-1px);
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--second-color);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #0d0d0d;
+  padding: 20px 40px;
+  gap: 18px;
+  font-size: 20px;
+  border-top: 1px solid #2a2a2a;
+  z-index: 999;
+}
+
+.mobile-menu.open { display: flex; }
+.mobile-menu a { color: var(--second-color); text-decoration: none; }
+.mobile-menu a:hover { color: var(--red); }
+
+.services-section {
+  min-height: 90vh;
+  padding: 70px 4% 0;
+  background: linear-gradient(to bottom, #000, #0d0d0d, #000);
+  position: relative;
+  overflow: hidden;
+}
+
+.title-area {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.subtitle {
+  color: var(--red);
+  letter-spacing: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.title-area h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: white;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.title-area h1::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  background: var(--red);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.services-wrapper {
+  position: relative;
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.service-card {
+  position: relative;
+  height: 700px;
+  overflow: hidden;
+  transform: skewX(-6deg);
+  cursor: pointer;
+  transition: border-color 0.4s ease, transform 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  margin: 0 -3px;
+}
+
+.service-card:hover {
+  border-color: var(--red);
+  z-index: 10;
+  transform: skewX(-6deg) scale(1.04);
+}
+
+.service-card img {
+  width: 115%;
+  height: 100%;
+  object-fit: cover;
+  transform: skewX(6deg);
+  transform-origin: center;
+  margin-left: -7%;
+  transition: transform 0.6s;
+  filter: brightness(0.65);
+}
+
+.service-card:hover img {
+  transform: skewX(6deg) scale(1.08);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.65) 100%);
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 3;
+  transform: skewX(6deg);
+}
+
+.content h2 {
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+  padding-left: 40px;
+}
+
+.content p {
+  color: rgba(255,255,255,0.8);
+  line-height: 1.6;
+  position: absolute;
+  top: 50%;
+  padding: 40px;
+  font-size: 20px;
+}
+
+.service-card:hover .content span {
+  background: var(--red);
+  color: white;
+}
+
+.car-image {
+  display: flex;
+  justify-content: center;
+  margin-top: -160px;
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.car-image img {
+  width: 100%;
+  max-width: 900px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 60px rgba(0,0,0,0.95));
+}
+
+.contact-bar {
+  background: var(--red);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 16px 40px;
+  gap: 20px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contact-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1280px) {
+  .navbar { padding: 13px 30px; font-size: 15px; }
+  .logo { width: 52px; height: 52px; }
+  .navbar-center { gap: 30px; }
+  .service-card { height: 580px; }
+  .content p { font-size: 17px; padding: 30px; }
+  .car-image { margin-top: -130px; }
+  .car-image img { max-width: 780px; }
+}
+
+@media (max-width: 1024px) {
+  .navbar { padding: 12px 24px; font-size: 14px; }
+  .logo { width: 46px; height: 46px; }
+  .navbar-center { gap: 20px; }
+  .navbar-right .book-btn { padding: 8px 16px; font-size: 12px; }
+  .services-section { padding: 50px 3% 0; }
+  .title-area { margin-bottom: 36px; }
+  .subtitle { font-size: 11px; letter-spacing: 4px; }
+  .service-card { height: 460px; }
+  .content h2 { font-size: 14px; padding-left: 28px; }
+  .content p { font-size: 14px; padding: 22px; }
+  .car-image { margin-top: -100px; }
+  .car-image img { max-width: 640px; }
+  .contact-bar { padding: 13px 28px; }
+  .contact-item { font-size: 12px; letter-spacing: 1.5px; }
+  .contact-icon { width: 18px; height: 18px; }
+}
+
+@media (max-width: 900px) {
+  .services-container { grid-template-columns: repeat(2, 1fr); }
+  .service-card { height: 380px; transform: skewX(0); margin: 0; }
+  .service-card img { transform: none; width: 100%; margin-left: 0; }
+  .content { transform: skewX(0); }
+  .car-image { margin-top: 20px; }
+  .title-area h1 { letter-spacing: 4px; }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 10px 16px; font-size: 12px; }
+  .logo { width: 38px; height: 38px; }
+  .navbar-center { display: none; }
+  .navbar-right { display: none; }
+  .menu-toggle { display: flex; }
+  .services-section { padding: 36px 3% 0; }
+  .subtitle { font-size: 10px; letter-spacing: 3px; }
+  .service-card { height: 300px; }
+  .content h2 { font-size: 13px; padding-left: 16px; }
+  .content p { font-size: 12px; padding: 16px; }
+  .car-image img { max-width: 480px; }
+  .contact-bar { padding: 12px 16px; gap: 14px; }
+  .contact-item { font-size: 11px; letter-spacing: 1px; gap: 8px; }
+  .contact-icon { width: 16px; height: 16px; }
+}
+
+@media (max-width: 600px) {
+  .services-container { grid-template-columns: 1fr; }
+  .contact-bar { flex-direction: column; gap: 12px; padding: 16px; }
+  .contact-item { font-size: 12px; }
+  .service-card { height: 260px; }
+  .content p { font-size: 11px; padding: 14px; }
+  .car-image img { max-width: 360px; }
+}
+
+@media (max-width: 480px) {
+  .navbar { padding: 7px 10px; font-size: 10px; }
+  .logo { width: 28px; height: 28px; }
+  .navbar-right .book-btn { padding: 5px 9px; font-size: 9px; letter-spacing: 0.3px; }
+  .services-section { padding: 26px 2% 0; }
+  .title-area { margin-bottom: 22px; }
+  .subtitle { font-size: 9px; letter-spacing: 2px; }
+  .service-card { height: 210px; }
+  .content h2 { font-size: 11px; padding-left: 10px; }
+  .content p { font-size: 9px; padding: 10px; }
+  .car-image img { max-width: 280px; }
+  .contact-item { font-size: 10px; letter-spacing: 0.5px; gap: 6px; }
+  .contact-icon { width: 14px; height: 14px; }
+}
+
+@media (max-width: 380px) {
+  .navbar { padding: 5px 8px; font-size: 8.5px; }
+  .logo { width: 24px; height: 24px; }
+  .navbar-right .book-btn { padding: 4px 7px; font-size: 8px; }
+  .services-section { padding: 20px 2% 0; }
+  .subtitle { font-size: 8px; letter-spacing: 1.5px; }
+  .service-card { height: 175px; }
+  .content h2 { font-size: 9px; padding-left: 8px; }
+  .content p { font-size: 8px; padding: 8px; }
+  .car-image img { max-width: 220px; }
+  .contact-item { font-size: 9px; }
+  .contact-icon { width: 12px; height: 12px; }
+}

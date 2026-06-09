@@ -1,0 +1,387 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap");
+
+:root {
+  --primary-color: #090f15;
+  --second-color: #d3d1ce;
+  --third-color: #31313197;
+  --fourth-color: rgb(180, 0, 0);
+  --red: #cc0000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: white;
+  overflow-x: hidden;
+  font-family: "Montserrat", sans-serif;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background-color: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(8px);
+  font-size: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+}
+
+.navbar-center {
+  display: flex;
+  gap: 40px;
+}
+
+.navbar-center a {
+  color: var(--second-color);
+  text-decoration: none;
+  letter-spacing: 1px;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+
+.navbar-center a:hover {
+  color: var(--red);
+}
+
+.navbar-right .book-btn {
+  text-decoration: none;
+  padding: 10px 24px;
+  background: var(--red);
+  color: white;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition:
+    background 0.3s,
+    transform 0.2s;
+}
+
+.navbar-right .book-btn:hover {
+  background: #ff1a1a;
+  transform: translateY(-1px);
+}
+
+body {
+  background-color: black;
+}
+.hero1 {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  color: var(--second-color);
+  gap: 100px;
+}
+.cars1 {
+  display: flex;
+  justify-content: left;
+  width: 1080px;
+  height: auto;
+}
+.parag {
+  display: flex;
+  justify-content: right;
+  text-align: left;
+  flex-direction: column;
+  font-size: 50px;
+  font-family: Roboto, sans-serif;
+}
+span {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  color: var(--fourth-color);
+}
+.hero2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 250px;
+  color: var(--second-color);
+  font-family: "Times New Roman", Times, serif;
+}
+
+.cars2 {
+  width: 700px;
+  height: auto;
+}
+
+.parag2 {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 30px;
+  font-family: Roboto, sans-serif;
+}
+.parag2 > h3 {
+  font-style: italic;
+  font-size: 35px;
+  color: var(--fourth-color);
+}
+.hero3 {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  color: var(--second-color);
+  gap: 350px;
+  font-family: "Times New Roman", Times, serif;
+}
+.cars3 {
+  display: flex;
+  justify-content: left;
+  width: 300px;
+  height: auto;
+}
+.parag3 {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 30px;
+  width: 500px;
+  margin-top: 70px;
+}
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--second-color);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #0d0d0d;
+  padding: 20px 40px;
+  gap: 18px;
+  font-size: 20px;
+  border-top: 1px solid #2a2a2a;
+  z-index: 999;
+}
+.mobile-menu.open {
+  display: flex;
+}
+.mobile-menu a {
+  color: var(--second-color);
+  text-decoration: none;
+}
+.mobile-menu a:hover {
+  color: var(--red);
+}
+
+@media (max-width: 768px) {
+  .navbar-center {
+    display: none;
+  }
+  .navbar-right {
+    display: none;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+}
+@media (max-width: 1280px) {
+  .cars1 {
+    width: 780px;
+  }
+  .hero1 {
+    gap: 60px;
+  }
+  .parag {
+    font-size: 42px;
+  }
+  .cars2 {
+    width: 520px;
+  }
+  .hero2 {
+    gap: 140px;
+  }
+  .parag2 {
+    font-size: 24px;
+  }
+  .parag2 > h3 {
+    font-size: 28px;
+  }
+  .hero3 {
+    gap: 200px;
+  }
+  .cars3 {
+    width: 240px;
+  }
+  .parag3 {
+    font-size: 24px;
+    width: 380px;
+  }
+}
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+  .navbar-center {
+    gap: 24px;
+  }
+  .navbar-right .book-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+  .cars1 {
+    width: 580px;
+  }
+  .hero1 {
+    gap: 36px;
+  }
+  .parag {
+    font-size: 34px;
+  }
+  .cars2 {
+    width: 380px;
+  }
+  .hero2 {
+    gap: 80px;
+  }
+  .parag2 {
+    font-size: 20px;
+  }
+  .parag2 > h3 {
+    font-size: 24px;
+  }
+  .hero3 {
+    gap: 120px;
+  }
+  .cars3 {
+    width: 200px;
+  }
+  .parag3 {
+    font-size: 20px;
+    width: 300px;
+    margin-top: 50px;
+  }
+}
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+  .navbar-center {
+    gap: 14px;
+  }
+  .navbar-right .book-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+  .cars1 {
+    width: 380px;
+  }
+  .hero1 {
+    gap: 20px;
+  }
+  .parag {
+    font-size: 24px;
+  }
+  .cars2 {
+    width: 260px;
+  }
+  .hero2 {
+    gap: 40px;
+  }
+  .parag2 {
+    font-size: 16px;
+  }
+  .parag2 > h3 {
+    font-size: 19px;
+  }
+  .hero3 {
+    gap: 50px;
+  }
+  .cars3 {
+    width: 150px;
+  }
+  .parag3 {
+    font-size: 15px;
+    width: 220px;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+  .navbar-center {
+    gap: 8px;
+  }
+  .navbar-right .book-btn {
+    padding: 6px 9px;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+  .cars1 {
+    width: 230px;
+  }
+  .hero1 {
+    gap: 10px;
+  }
+  .parag {
+    font-size: 16px;
+  }
+  .cars2 {
+    width: 160px;
+  }
+  .hero2 {
+    gap: 18px;
+  }
+  .parag2 {
+    font-size: 11px;
+  }
+  .parag2 > h3 {
+    font-size: 13px;
+  }
+  .hero3 {
+    gap: 16px;
+  }
+  .cars3 {
+    width: 100px;
+  }
+  .parag3 {
+    font-size: 10px;
+    width: 140px;
+    margin-top: 16px;
+  }
+}

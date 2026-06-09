@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zentrix Motors</title>
+    <link
+      rel="icon"
+      href="/Auto Service Booking/images/logo1pabcg.png"
+      type="image/icon"
+    />
+    <link rel="stylesheet" href="/Auto Service Booking/home.css" />
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="navbar-left">
+        <img
+          src="/Auto Service Booking/images/logo1pabcg.png"
+          alt="logo"
+          class="logo"
+        />
+      </div>
+      <div class="navbar-center">
+        <a href="home.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="navbar-right">
+        <a href="bookingservices.html" class="book-btn">Book Now</a>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="bookingservices.html">Book Now</a>
+    </div>
+
+    <div class="hero1">
+      <img src="/Auto Service Booking/images/2cars.png" class="cars1" />
+      <div class="parag">
+        <h1>
+          Where<br />
+          <span>Luxury</span><br />
+          Meets<br />
+          <span>Performance</span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="hero2">
+      <div class="parag2">
+        <h3>Why Us?</h3>
+        <p>
+          Precision care for every vehicle<br />
+          Transparent pricing, no surprises<br />
+          Effortless online scheduling
+        </p>
+      </div>
+      <img src="/Auto Service Booking/images/hero2.jpg" class="cars2" />
+    </div>
+
+    <div class="hero3">
+      <img src="/Auto Service Booking/images/carss3.jpg" class="cars3" />
+      <div class="parag3">
+        <p>
+          "Fast, professional and premium service. My car felt brand new."<br />
+          <span>Customer review</span>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+    </script>
+  </body>
+</html>

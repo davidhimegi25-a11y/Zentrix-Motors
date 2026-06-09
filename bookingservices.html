@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Service – Zentrix Motors</title>
+    <link rel="icon" href="/Auto Service Booking/images/logo1pabcg.png" type="image/icon" />
+    <link rel="stylesheet" href="bookingservices.css" />
+  </head>
+  <body>
+
+    <div class="navbar">
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="navbar-left">
+        <img src="/Auto Service Booking/images/logo1pabcg.png" alt="logo" class="logo" />
+      </div>
+      <div class="navbar-center">
+        <a href="home.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="navbar-right">
+        <a href="bookingservices.html" class="book-btn">Book Now</a>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="bookingservices.html">Book Now</a>
+    </div>
+
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Zentrix Motors</p>
+        <h1>Book a <span>Service</span></h1>
+        <p class="hero-sub">Schedule your vehicle service with our expert technicians. We'll confirm your appointment within 2 hours.</p>
+        <div class="hero-divider"></div>
+      </div>
+
+      <div class="steps">
+        <div class="step active" id="step-ind-1">
+          <div class="step-num">01</div>
+          <div class="step-label">Service</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-2">
+          <div class="step-num">02</div>
+          <div class="step-label">Vehicle</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-3">
+          <div class="step-num">03</div>
+          <div class="step-label">Schedule</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-ind-4">
+          <div class="step-num">04</div>
+          <div class="step-label">Confirm</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-body">
+
+      <div class="form-container">
+
+        <div class="form-step active" id="step1">
+          <p class="step-title">Select a Service</p>
+          <div class="service-grid">
+
+            <label class="service-card">
+              <input type="radio" name="service" value="oil-change" />
+              <div class="service-inner">
+                <span class="s-icon">⬡</span>
+                <h4>Oil Change</h4>
+                <p>Full synthetic or conventional oil replacement with filter change and fluid top-up.</p>
+                <span class="s-duration">~45 min</span>
+              </div>
+            </label>
+
+            <label class="service-card">
+              <input type="radio" name="service" value="brake-service" />
+              <div class="service-inner">
+                <span class="s-icon">⬡</span>
+                <h4>Brake Service</h4>
+                <p>Inspection, pad replacement, rotor resurfacing, and brake fluid flush.</p>
+                <span class="s-duration">~2 hrs</span>
+              </div>
+            </label>
+
+            <label class="service-card">
+              <input type="radio" name="service" value="full-inspection" />
+              <div class="service-inner">
+                <span class="s-icon">⬡</span>
+                <h4>Full Inspection</h4>
+                <p>Comprehensive 120-point diagnostic check covering all major vehicle systems.</p>
+                <span class="s-duration">~3 hrs</span>
+              </div>
+            </label>
+
+            <label class="service-card">
+              <input type="radio" name="service" value="tire-service" />
+              <div class="service-inner">
+                <span class="s-icon">⬡</span>
+                <h4>Tyre Service</h4>
+                <p>Rotation, balancing, alignment check, and pressure calibration for all four wheels.</p>
+                <span class="s-duration">~1 hr</span>
+              </div>
+            </label>
+
+            <label class="service-card">
+              <input type="radio" name="service" value="detailing" />
+              <div class="service-inner">
+                <span class="s-icon">⬡</span>
+                <h4>Premium Detailing</h4>
+                <p>Hand wash, clay bar treatment, paint correction, interior deep clean, and ceramic coat.</p>
+                <span class="s-duration">~6 hrs</span>
+              </div>
+            </label>
+
+            <label class="service-card">
+              <input type="radio" name="service" value="engine-diagnostics" />
+              <div class="service-inner">
+                <span class="s-icon">⬡</span>
+                <h4>Engine Diagnostics</h4>
+                <p>Advanced OBD-II scan and live data analysis to identify fault codes and performance issues.</p>
+                <span class="s-duration">~1.5 hrs</span>
+              </div>
+            </label>
+
+          </div>
+          <div class="step-nav">
+            <button class="next-btn" id="next1" disabled>Continue <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="form-step" id="step2">
+          <p class="step-title">Your Vehicle</p>
+          <div class="fields">
+
+            <div class="row two">
+              <div class="field">
+                <label>Make</label>
+                <input type="text" id="make" placeholder="e.g. Audi" />
+              </div>
+              <div class="field">
+                <label>Model</label>
+                <input type="text" id="model" placeholder="e.g. A8 L" />
+              </div>
+            </div>
+
+            <div class="row two">
+              <div class="field">
+                <label>Year</label>
+                <input type="number" id="year" placeholder="e.g. 2023" min="1990" max="2026" />
+              </div>
+              <div class="field">
+                <label>Licence Plate</label>
+                <input type="text" id="plate" placeholder="e.g. AA 001 AA" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Mileage (km) <span class="opt">optional</span></label>
+                <input type="number" id="mileage" placeholder="e.g. 24500" />
+              </div>
+            </div>
+
+          </div>
+          <div class="step-nav two-nav">
+            <button class="back-btn" id="back2">← Back</button>
+            <button class="next-btn" id="next2">Continue <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="form-step" id="step3">
+          <p class="step-title">Choose Date & Time</p>
+          <div class="fields">
+
+            <div class="row two">
+              <div class="field">
+                <label>Preferred Date</label>
+                <input type="date" id="date" required />
+              </div>
+              <div class="field">
+                <label>Preferred Time</label>
+                <div class="sel-wrap">
+                  <select id="time">
+                    <option value="" disabled selected>Select time…</option>
+                    <option>08:00 AM</option>
+                    <option>09:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>02:00 PM</option>
+                    <option>03:00 PM</option>
+                    <option>04:00 PM</option>
+                    <option>05:00 PM</option>
+                  </select>
+                  <span class="sel-arrow">›</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label>Notes <span class="opt">optional</span></label>
+                <textarea id="notes" rows="4" placeholder="Describe any specific issues, symptoms, or requests for our technicians…"></textarea>
+              </div>
+            </div>
+
+          </div>
+          <div class="step-nav two-nav">
+            <button class="back-btn" id="back3">← Back</button>
+            <button class="next-btn" id="next3">Continue <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="form-step" id="step4">
+          <p class="step-title">Contact Details</p>
+          <div class="fields">
+
+            <div class="row two">
+              <div class="field">
+                <label>First Name</label>
+                <input type="text" id="firstName" placeholder="John" />
+              </div>
+              <div class="field">
+                <label>Last Name</label>
+                <input type="text" id="lastName" placeholder="Doe" />
+              </div>
+            </div>
+
+            <div class="row two">
+              <div class="field">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="john@example.com" />
+              </div>
+              <div class="field">
+                <label>Phone</label>
+                <input type="tel" id="phone" placeholder="+355 69 000 0000" />
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <p class="summary-title">Booking Summary</p>
+              <div class="summary-row">
+                <span>Service</span>
+                <span id="sum-service">—</span>
+              </div>
+              <div class="summary-row">
+                <span>Vehicle</span>
+                <span id="sum-vehicle">—</span>
+              </div>
+              <div class="summary-row">
+                <span>Date & Time</span>
+                <span id="sum-datetime">—</span>
+              </div>
+            </div>
+
+          </div>
+          <div class="step-nav two-nav">
+            <button class="back-btn" id="back4">← Back</button>
+            <button class="submit-btn" id="submitBtn">Confirm Booking <span>→</span></button>
+          </div>
+        </div>
+
+        <div class="success-screen" id="successScreen">
+          <div class="success-ring">✓</div>
+          <h3>Booking Confirmed</h3>
+          <p>Thank you. Our team will contact you within 2 hours to confirm your service appointment.</p>
+          <a href="shop.html" class="back-home">Explore Vehicles</a>
+        </div>
+
+      </div>
+
+      <aside class="side-panel">
+
+        <div class="side-card">
+          <p class="side-label">Why Zentrix</p>
+          <ul class="side-list">
+            <li><span class="dot"></span>Factory-trained technicians</li>
+            <li><span class="dot"></span>Genuine OEM parts only</li>
+            <li><span class="dot"></span>Courtesy vehicle available</li>
+            <li><span class="dot"></span>Real-time service updates</li>
+            <li><span class="dot"></span>Free collection & delivery</li>
+          </ul>
+        </div>
+
+        <div class="side-card hours-card">
+          <p class="side-label">Working Hours</p>
+          <div class="hours-row">
+            <span>Monday – Friday</span>
+            <span>08:00 – 18:00</span>
+          </div>
+          <div class="hours-row">
+            <span>Saturday</span>
+            <span>09:00 – 15:00</span>
+          </div>
+          <div class="hours-row muted">
+            <span>Sunday</span>
+            <span>Closed</span>
+          </div>
+        </div>
+
+        <div class="side-card contact-card">
+          <p class="side-label">Contact</p>
+          <p class="contact-line">+355 69 000 0000</p>
+          <p class="contact-line">service@zentrixmotors.com</p>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+
+      const dateInput = document.getElementById('date');
+      dateInput.min = new Date().toISOString().split('T')[0];
+
+      let currentStep = 1;
+
+      function goTo(step) {
+        document.querySelector('.form-step.active').classList.remove('active');
+        document.getElementById('step' + step).classList.add('active');
+        document.querySelectorAll('.step').forEach((el, i) => {
+          el.classList.remove('active', 'done');
+          if (i + 1 < step) el.classList.add('done');
+          if (i + 1 === step) el.classList.add('active');
+        });
+        currentStep = step;
+      }
+
+      document.querySelectorAll('input[name="service"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          document.getElementById('next1').disabled = false;
+        });
+      });
+
+      document.getElementById('next1').addEventListener('click', () => goTo(2));
+      document.getElementById('back2').addEventListener('click', () => goTo(1));
+      document.getElementById('next2').addEventListener('click', () => goTo(3));
+      document.getElementById('back3').addEventListener('click', () => goTo(2));
+
+      document.getElementById('next3').addEventListener('click', () => {
+        const service = document.querySelector('input[name="service"]:checked');
+        const make = document.getElementById('make').value;
+        const model = document.getElementById('model').value;
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+
+        const serviceLabels = {
+          'oil-change': 'Oil Change',
+          'brake-service': 'Brake Service',
+          'full-inspection': 'Full Inspection',
+          'tire-service': 'Tyre Service',
+          'detailing': 'Premium Detailing',
+          'engine-diagnostics': 'Engine Diagnostics'
+        };
+
+        document.getElementById('sum-service').textContent =
+          service ? serviceLabels[service.value] : '—';
+        document.getElementById('sum-vehicle').textContent =
+          (make || model) ? `${make} ${model}`.trim() : '—';
+        document.getElementById('sum-datetime').textContent =
+          (date && time) ? `${date} · ${time}` : (date || '—');
+
+        goTo(4);
+      });
+
+      document.getElementById('back4').addEventListener('click', () => goTo(3));
+
+      document.getElementById('submitBtn').addEventListener('click', () => {
+        document.querySelector('.form-step.active').classList.remove('active');
+        document.querySelectorAll('.step').forEach(el => el.classList.add('done'));
+        document.getElementById('successScreen').style.display = 'flex';
+      });
+    </script>
+
+  </body>
+</html>

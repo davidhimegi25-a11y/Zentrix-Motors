@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zentrix Motors</title>
+    <link rel="icon" href="/Auto Service Booking/images/logo1pabcg.png" type="image/icon" />
+    <link rel="stylesheet" href="shop.css" />
+  </head>
+  <body>
+
+    <div class="navbar">
+      <div class="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="navbar-left">
+        <img src="/Auto Service Booking/images/logo1pabcg.png" alt="logo" class="logo" />
+      </div>
+      <div class="navbar-center">
+        <a href="home.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="navbar-right">
+        <a href="bookingservices.html" class="book-btn">Book Now</a>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="bookingservices.html">Book Now</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>Brand</label>
+        <div class="filter-btns" id="brandFilter">
+          <button class="fbtn active" data-brand="all">All</button>
+          <button class="fbtn" data-brand="Audi">Audi</button>
+          <button class="fbtn" data-brand="Mercedes-AMG">Mercedes-AMG</button>
+          <button class="fbtn" data-brand="Rolls-Royce">Rolls-Royce</button>
+          <button class="fbtn" data-brand="Ferrari">Ferrari</button>
+          <button class="fbtn" data-brand="Lamborghini">Lamborghini</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>Max Price: <span id="priceLabel">€500,000</span></label>
+        <input type="range" id="priceRange" min="85000" max="500000" step="5000" value="500000" />
+      </div>
+      <div class="filter-results">
+        <span id="resultCount">6 vehicles</span>
+      </div>
+    </div>
+
+    <div class="cards" id="cardsGrid">
+
+      <a href="a8l.html" class="card" data-brand="Audi" data-price="85000">
+        <img src="/Auto Service Booking/images/shop6.png" class="img" alt="Audi A8 L" />
+        <h1>Audi</h1>
+        <h5>A8 L</h5>
+        <p>Extended-wheelbase executive sedan with cutting-edge technology and first-class comfort.</p>
+        <span>Price: €85,000</span>
+      </a>
+
+      <a href="r8.html" class="card" data-brand="Audi" data-price="175000">
+        <img src="/Auto Service Booking/images/shop5.png" class="img" alt="Audi R8 V10" />
+        <h1>Audi</h1>
+        <h5>R8 V10</h5>
+        <p>Naturally aspirated V10 supercar producing 620 hp with race-bred performance DNA.</p>
+        <span>Price: €175,000</span>
+      </a>
+
+      <a href="gts.html" class="card" data-brand="Mercedes-AMG" data-price="145000">
+        <img src="/Auto Service Booking/images/shop4.png" class="img" alt="Mercedes-AMG GT S" />
+        <h1>Mercedes-AMG</h1>
+        <h5>GT S</h5>
+        <p>Iconic grand tourer with a twin-turbo V8, aggressive styling, and pure driving character.</p>
+        <span>Price: €145,000</span>
+      </a>
+
+      <a href="phantom.html" class="card" data-brand="Rolls-Royce" data-price="490000">
+        <img src="/Auto Service Booking/images/shop3.png" class="img" alt="Rolls-Royce Phantom" />
+        <h1>Rolls-Royce</h1>
+        <h5>Phantom</h5>
+        <p>The pinnacle of automotive luxury — handcrafted, whisper-quiet, and utterly regal.</p>
+        <span>Price: €490,000</span>
+      </a>
+
+      <a href="296.html" class="card" data-brand="Ferrari" data-price="320000">
+        <img src="/Auto Service Booking/images/shop2.png" class="img" alt="Ferrari 296 GTB" />
+        <h1>Ferrari</h1>
+        <h5>296 GTB</h5>
+        <p>Plug-in hybrid with a twin-turbo V6 and electric motor for a combined 830 hp, pure Maranello soul.</p>
+        <span>Price: €320,000</span>
+      </a>
+
+      <a href="huracan.html" class="card" data-brand="Lamborghini" data-price="260000">
+        <img src="/Auto Service Booking/images/shop1.png" class="img" alt="Lamborghini Huracán Tecnica" />
+        <h1>Lamborghini</h1>
+        <h5>Huracán Tecnica</h5>
+        <p>640 hp naturally aspirated V10, aggressive Italian design, and raw adrenaline through every corner.</p>
+        <span>Price: €260,000</span>
+      </a>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+      <p>No vehicles match your filters.</p>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+
+      const cards = document.querySelectorAll('.card');
+      const brandBtns = document.querySelectorAll('.fbtn');
+      const priceRange = document.getElementById('priceRange');
+      const priceLabel = document.getElementById('priceLabel');
+      const resultCount = document.getElementById('resultCount');
+      const noResults = document.getElementById('noResults');
+
+      let activeBrand = 'all';
+
+      function formatPrice(val) {
+        return '€' + Number(val).toLocaleString('de-DE');
+      }
+
+      function applyFilters() {
+        let visible = 0;
+        cards.forEach(card => {
+          const brand = card.dataset.brand;
+          const price = parseInt(card.dataset.price);
+          const maxPrice = parseInt(priceRange.value);
+          const brandOk = activeBrand === 'all' || brand === activeBrand;
+          const priceOk = price <= maxPrice;
+          if (brandOk && priceOk) {
+            card.classList.remove('hidden');
+            visible++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        resultCount.textContent = visible + (visible === 1 ? ' vehicle' : ' vehicles');
+        noResults.style.display = visible === 0 ? 'flex' : 'none';
+      }
+
+      brandBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          brandBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeBrand = btn.dataset.brand;
+          applyFilters();
+        });
+      });
+
+      priceRange.addEventListener('input', () => {
+        priceLabel.textContent = formatPrice(priceRange.value);
+        applyFilters();
+      });
+    </script>
+  </body>
+</html>
